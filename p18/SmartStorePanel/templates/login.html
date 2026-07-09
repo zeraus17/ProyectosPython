@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-md mx-auto bg-white p-6 rounded-lg shadow-lg card-bg">
+  <h2 class="text-2xl font-semibold mb-4">Ingresar</h2>
+  <form method="POST">
+    <label class="block mb-2">Email</label>
+    <input name="email" type="email" class="w-full mb-3 p-2 border rounded" required>
+    <label class="block mb-2">Contraseña</label>
+    <input name="password" type="password" class="w-full mb-4 p-2 border rounded" required>
+    <button class="w-full py-2 bg-violet-600 text-white rounded font-semibold">Ingresar</button>
+  </form>
+</div>
+{% endblock %}

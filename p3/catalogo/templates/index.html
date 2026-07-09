@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestor de Productos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <h1>Listado de Productos</h1>
+
+    <form method="get" action="/">
+        <input type="text" name="query" placeholder="Buscar por nombre o código..." value="{{ query }}">
+        <button type="submit">Buscar</button>
+        <a href="{{ url_for('nuevo') }}">Agregar producto</a>
+    </form>
+
+    <table border="1" cellpadding="5">
+        <thead>
+            <tr>
+                <th>Imagen</th>
+                <th>Nombre</th>
+                <th>Código</th>
+                <th>Categoría</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in productos %}
+            <tr>
+                <td>
+                    {% if p[5] %}
+                        <img src="{{ url_for('static', filename='uploads/' + p[5]) }}" alt="imagen" width="50">
+                    {% else %}
+                        Sin imagen
+                    {% endif %}
+                </td>
+                <td>{{ p[1] }}</td>
+                <td>{{ p[2] }}</td>
+                <td>{{ p[3] }}</td>
+                <td>{{ p[4] }}</td>
+                <td>
+                    <a href="{{ url_for('editar', id=p[0]) }}">Editar</a> |
+                    <form action="{{ url_for('eliminar', id=p[0]) }}" method="post" style="display:inline">
+                        <button type="submit" onclick="return confirm('¿Eliminar producto?')">Eliminar</button>
+                    </form> |
+                    <a href="{{ url_for('remito', id=p[0]) }}" target="_blank">Remito</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

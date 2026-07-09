@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Productos</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<a href="{{ url_for('producto_nuevo') }}" class="btn btn-success">Nuevo producto</a>
+
+<table class="table mt-3">
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Precio</th>
+      <th>Código</th>
+      <th>Stock</th>
+      <th>Imagen</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in productos %}
+    <tr>
+      <td>{{ p.nombre }}</td>
+      <td>${{ p.precio|round(2) }}</td>
+      <td>{{ p.codigo_barra or '—' }}</td>
+      <td>{{ p.stock }}</td>
+      <td>
+        {% if p.imagen %}
+          <img src="{{ url_for('static', filename='uploads/' + p.imagen) }}" alt="{{ p.nombre }}" style="max-width: 60px;">
+        {% else %}
+          Sin imagen
+        {% endif %}
+      </td>
+      <td>
+        <!-- Agregar al carrito (ya lo tenías) -->
+        <a href="{{ url_for('caja_agregar') }}?codigo={{ p.codigo_barra }}" class="btn btn-sm btn-primary">Agregar a caja</a>
+        
+        <!-- Editar -->
+        <a href="{{ url_for('producto_editar', producto_id=p.id) }}" class="btn btn-sm btn-warning">Editar</a>
+        
+        <!-- Eliminar (con confirmación) -->
+        <form method="POST" action="{{ url_for('producto_eliminar', producto_id=p.id) }}" style="display:inline;" 
+              onsubmit="return confirm('¿Realmente querés eliminar {{ p.nombre }}?');">
+          <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

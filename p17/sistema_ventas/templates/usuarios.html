@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Usuarios</h2>
+
+<h3>Nuevo usuario</h3>
+<form method="post" action="{{ url_for('crear_usuario') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <input type="text" name="usuario" placeholder="Usuario" required>
+  <input type="password" name="password" placeholder="Contraseña" required>
+  <select name="rol">
+    <option value="empleado">empleado</option>
+    <option value="admin">admin</option>
+  </select>
+  <button type="submit">Crear</button>
+</form>
+
+<table>
+  <thead><tr><th>ID</th><th>Usuario</th><th>Rol</th><th>Acciones</th></tr></thead>
+  <tbody>
+    {% for u in usuarios %}
+      <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.usuario }}</td>
+        <td>{{ u.rol }}</td>
+        <td>
+          {% if u.usuario != 'admin' %}
+          <a href="{{ url_for('eliminar_usuario', id=u.id) }}" onclick="return confirm('¿Eliminar usuario?')">Eliminar</a>
+          {% else %}
+          --
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

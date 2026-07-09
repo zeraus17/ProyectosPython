@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Imagen (URL)</label>
+    <input type="text" name="imagen" class="form-control" value="{{ producto.imagen if producto else '' }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Nombre</label>
+    <input type="text" name="nombre" class="form-control" value="{{ producto.nombre if producto else '' }}" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Dispositivo</label>
+    <input type="text" name="dispositivo" class="form-control" value="{{ producto.dispositivo if producto else '' }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Marca</label>
+    <input type="text" name="marca" class="form-control" value="{{ producto.marca if producto else '' }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Modelo</label>
+    <input type="text" name="modelo" class="form-control" value="{{ producto.modelo if producto else '' }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Estado</label>
+    <input type="text" name="estado" class="form-control" value="{{ producto.estado if producto else 'En Stock' }}">
+  </div>
+  <button class="btn btn-primary">Guardar</button>
+  <a href="{{ url_for('productos') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

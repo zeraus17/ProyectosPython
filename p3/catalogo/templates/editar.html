@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Producto</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <h1>Editar Producto</h1>
+    <form action="{{ url_for('editar', id=producto[0]) }}" method="post" enctype="multipart/form-data">
+        <label>Nombre:</label><br>
+        <input type="text" name="nombre" value="{{ producto[1] }}" required><br>
+
+        <label>Código:</label><br>
+        <input type="text" name="codigo" value="{{ producto[2] }}"><br>
+
+        <label>Categoría:</label><br>
+        <input type="text" name="categoria" value="{{ producto[3] }}"><br>
+
+        <label>Descripción:</label><br>
+        <textarea name="descripcion">{{ producto[4] }}</textarea><br>
+
+        <label>Imagen actual:</label><br>
+        {% if producto[5] %}
+            <img src="{{ url_for('static', filename='uploads/' + producto[5]) }}" width="100"><br>
+        {% else %}
+            No hay imagen<br>
+        {% endif %}
+        <input type="hidden" name="imagen_actual" value="{{ producto[5] }}">
+
+        <label>Subir nueva imagen:</label><br>
+        <input type="file" name="imagen"><br><br>
+
+        <button type="submit">Guardar cambios</button>
+    </form>
+    <a href="{{ url_for('index') }}">Volver</a>
+</body>
+</html>

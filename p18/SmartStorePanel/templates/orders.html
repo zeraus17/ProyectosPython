@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="bg-white p-4 rounded shadow card-bg">
+  <h2 class="text-xl font-semibold">Pedidos — {{ current_user.business_name }}</h2>
+  <table class="w-full mt-3 text-sm">
+    <thead><tr><th>ID</th><th>Producto</th><th>Cantidad</th><th>Total</th></tr></thead>
+    <tbody>
+      {% for o in orders %}
+        <tr><td>{{ o.id }}</td><td>{{ o.product.name }}</td><td>{{ o.quantity }}</td><td>${{ '{:,.2f}'.format(o.total) }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Registrar Venta</h2>
+<form method="POST">
+  <div class="mb-3">
+    <label>Cliente:</label>
+    <select name="cliente" class="form-select">
+      {% for c in clientes %}
+      <option value="{{ c.id }}">{{ c.nombre }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <h4>Productos:</h4>
+  {% for p in productos %}
+  <div class="mb-2">
+    <label>{{ p.nombre }} (${{ p.precio }}) - Stock: {{ p.stock }}</label>
+    <input type="number" name="cantidad_{{ p.id }}" min="0" class="form-control" placeholder="Cantidad">
+  </div>
+  {% endfor %}
+  <button type="submit" class="btn btn-success mt-3">Registrar</button>
+</form>
+{% endblock %}

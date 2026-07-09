@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<div class="grid">
+  <div class="card"><strong>Total productos</strong><br>{{ total_productos }}</div>
+  <div class="card"><strong>Total ventas</strong><br>{{ total_ventas }}</div>
+  <div class="card"><strong>Dinero generado</strong><br>${{ '%.2f'|format(ingreso_total) }}</div>
+  <div class="card"><strong>Ventas de hoy</strong><br>{{ ventas_hoy }}</div>
+</div>
+{% endblock %}

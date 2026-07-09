@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">Cambiar contraseña (obligatorio)</h4>
+        </div>
+        <div class="card-body">
+          <p>Por seguridad, debes establecer una nueva contraseña antes de continuar.</p>
+
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+
+          <form method="post">
+            <div class="mb-3">
+              <label class="form-label">Nueva contraseña</label>
+              <input type="password" class="form-control" name="password" required minlength="6">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Repetir contraseña</label>
+              <input type="password" class="form-control" name="password2" required minlength="6">
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg w-100">
+              Cambiar contraseña y continuar
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

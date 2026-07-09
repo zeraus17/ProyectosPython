@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{{ url_for('nueva_venta') }}" class="btn btn-success mb-3">Nueva Venta</a>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Cliente</th>
+      <th>Producto</th>
+      <th>Precio</th>
+      <th>Fecha</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for venta in ventas %}
+    <tr>
+      <td>{{ venta.id }}</td>
+      <td>{{ venta.cliente }}</td>
+      <td>{{ venta.producto }}</td>
+      <td>{{ venta.precio }}</td>
+      <td>{{ venta.fecha }}</td>
+      <td>
+        <a href="{{ url_for('editar_venta', id=venta.id) }}" class="btn btn-warning btn-sm">Editar</a>
+        <form method="post" action="{{ url_for('eliminar_venta', id=venta.id) }}" style="display:inline;">
+          <button class="btn btn-danger btn-sm">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

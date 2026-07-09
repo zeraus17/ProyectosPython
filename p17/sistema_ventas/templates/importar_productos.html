@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Importar Productos (CSV)</h2>
+
+<form method="POST" enctype="multipart/form-data">
+  <input type="file" name="archivo" class="form-control mb-3" required>
+  <button class="btn btn-success">Importar</button>
+</form>
+
+<p>Formato CSV esperado:</p>
+<pre>
+nombre,precio
+Coca Cola,1500
+Agua,800
+</pre>
+
+{% endblock %}

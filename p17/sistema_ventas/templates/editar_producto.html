@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{% if producto %}Editar Producto{% else %}Nuevo Producto{% endif %}</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<form method="post" enctype="multipart/form-data">
+  <div class="mb-3">
+    <label class="form-label">Nombre</label>
+    <input type="text" class="form-control" name="nombre" value="{{ producto.nombre if producto else '' }}" required>
+  </div>
+  
+  <div class="mb-3">
+    <label class="form-label">Precio</label>
+    <input type="text" class="form-control" name="precio" value="{{ producto.precio if producto else '' }}" required>
+  </div>
+  
+  <div class="mb-3">
+    <label class="form-label">Código de barras (opcional)</label>
+    <input type="text" class="form-control" name="codigo_barra" value="{{ producto.codigo_barra if producto else '' }}">
+  </div>
+  
+  <div class="mb-3">
+    <label class="form-label">Stock</label>
+    <input type="number" class="form-control" name="stock" value="{{ producto.stock if producto else 0 }}" min="0">
+  </div>
+  
+  <div class="mb-3">
+    <label class="form-label">Imagen</label>
+    <input type="file" class="form-control" name="imagen" accept="image/*">
+    {% if producto and producto.imagen %}
+      <div class="mt-2">
+        <small>Imagen actual:</small><br>
+        <img src="{{ url_for('static', filename='uploads/' + producto.imagen) }}" alt="Actual" style="max-width: 150px;">
+      </div>
+    {% endif %}
+  </div>
+  
+  <button type="submit" class="btn btn-primary">
+    {% if producto %}Guardar Cambios{% else %}Crear Producto{% endif %}
+  </button>
+</form>
+
+{% endblock %}

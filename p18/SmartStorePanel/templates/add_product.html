@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-2xl mx-auto bg-white p-6 rounded shadow card-bg">
+  <h2 class="text-xl font-semibold mb-4">Agregar producto</h2>
+  <form method="POST">
+    <label class="block mb-2">Nombre</label>
+    <input name="name" class="w-full p-2 mb-3 border rounded" required>
+    <label class="block mb-2">Precio</label>
+    <input name="price" type="number" step="0.01" class="w-full p-2 mb-3 border rounded" required>
+    <label class="block mb-2">Stock</label>
+    <input name="stock" type="number" class="w-full p-2 mb-3 border rounded" required>
+    <label class="block mb-2">URL imagen (opcional)</label>
+    <input name="image_url" class="w-full p-2 mb-4 border rounded">
+    <button class="w-full py-2 bg-violet-600 text-white rounded">Guardar</button>
+  </form>
+</div>
+{% endblock %}

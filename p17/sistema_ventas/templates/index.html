@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Total Hoy: ${{ total }}</h2>
+<hr>
+
+<div class="row">
+{% for producto in productos %}
+    <div class="col-md-3">
+        <div class="card mb-3 shadow">
+            <div class="card-body text-center">
+                {% if producto.imagen %}
+<img src="{{ url_for('static', filename='uploads/' + producto.imagen) }}"
+     class="img-fluid mb-2" style="height:120px; object-fit:cover;">
+{% endif %}
+                <h5>{{ producto.nombre }}</h5>
+                <p>${{ producto.precio }}</p>
+                <a href="/vender/{{ producto.id }}" class="btn btn-success w-100">
+                    Vender
+                </a>
+            </div>
+        </div>
+    </div>
+{% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Iniciar Sesión</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<form method="post">
+
+  <p>
+    <label>Usuario</label><br>
+    <input type="text" name="username" required autofocus>
+  </p>
+  
+  <p>
+    <label>Contraseña</label><br>
+    <input type="password" name="password" required>
+  </p>
+  
+  <p>
+    <button type="submit">Ingresar</button>
+  </p>
+</form>
+
+{% endblock %}

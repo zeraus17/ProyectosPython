@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="bg-white p-4 rounded shadow card-bg">
+  <div class="flex items-center justify-between">
+    <div>
+      <h2 class="text-2xl font-semibold">{{ owner.business_name }}</h2>
+      <div class="text-sm text-gray-600">Pedir por WhatsApp: {{ owner.whatsapp or 'No configurado' }}</div>
+    </div>
+    <div>
+      {% if owner.whatsapp %}
+        <a href="https://wa.me/{{ owner.whatsapp }}" target="_blank" class="px-4 py-2 bg-green-500 text-white rounded">Contactar</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+<div class="grid md:grid-cols-3 gap-4 mt-4">
+  {% for p in products %}
+    <div class="bg-white p-3 rounded shadow card-bg">
+      <img src="{{ p.image_url or 'https://via.placeholder.com/400' }}" class="w-full h-48 object-cover rounded mb-2">
+      <div class="font-semibold">{{ p.name }}</div>
+      <div class="text-sm text-gray-600 mb-2">${{ '{:,.2f}'.format(p.price) }}</div>
+      <form method="POST" action="{{ url_for('create_order') }}">
+        <input type="hidden" name="product_id" value="{{ p.id }}">
+        <input type="number" name="quantity" min="1" max="{{ p.stock }}" value="1" class="w-full p-2 mb-2 border rounded" required>
+        <button class="w-full py-2 bg-amber-500 text-white rounded">Pedir por WhatsApp</button>
+      </form>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

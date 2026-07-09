@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pedido {{ order_id }} — Sabor Casero</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header><div class="brand"><div class="logo">SC</div><div><div class="brand-title">Sabor Casero</div><div class="brand-sub">Detalle del pedido</div></div></div></header>
+  <main class="container">
+    <section class="section">
+      <h2>Pedido ID: {{ order_id }}</h2>
+      <div class="card">
+        <p><strong>Nombre:</strong> {{ order.name }}</p>
+        <p><strong>Teléfono:</strong> {{ order.phone }}</p>
+        {% if order.comments %}<p><strong>Comentarios:</strong> {{ order.comments }}</p>{% endif %}
+        <hr/>
+        <h3>Productos</h3>
+        <ul>
+          {% for item in order["items"] %}
+            <li>{{ item.title }} — Cantidad: {{ item.qty }}</li>
+          {% endfor %}
+
+        </ul>
+        <div style="margin-top:12px;color:#666">Este pedido fue generado desde la web. Podés confirmar con el cliente por WhatsApp.</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

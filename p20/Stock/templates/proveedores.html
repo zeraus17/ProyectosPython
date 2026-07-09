@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{{ url_for('nuevo_proveedor') }}" class="btn btn-success mb-3">Nuevo Proveedor</a>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Teléfono</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for proveedor in proveedores %}
+    <tr>
+      <td>{{ proveedor.id }}</td>
+      <td>{{ proveedor.nombre }}</td>
+      <td>{{ proveedor.telefono }}</td>
+      <td>
+        <a href="{{ url_for('editar_proveedor', id=proveedor.id) }}" class="btn btn-warning btn-sm">Editar</a>
+        <form method="post" action="{{ url_for('eliminar_proveedor', id=proveedor.id) }}" style="display:inline;">
+          <button class="btn btn-danger btn-sm">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

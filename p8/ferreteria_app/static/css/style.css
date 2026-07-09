@@ -1,0 +1,12 @@
+body {
+  background-color: #f8f9fa;
+}
+h2 {
+  margin-top: 20px;
+}
+input, select {
+  margin-bottom: 10px;
+}
+table {
+  background-color: white;
+}

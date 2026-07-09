@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Productos</h2>
+<form method="POST" action="{{ url_for('productos.agregar') }}">
+  <input type="text" name="nombre" placeholder="Nombre" required>
+  <input type="number" name="precio" placeholder="Precio" required>
+  <input type="number" name="stock" placeholder="Stock" required>
+  <button type="submit">Agregar</button>
+</form>
+<table class="table mt-3">
+  <thead><tr><th>Nombre</th><th>Precio</th><th>Stock</th></tr></thead>
+  <tbody>
+    {% for p in productos %}
+    <tr><td>{{ p.nombre }}</td><td>{{ p.precio }}</td><td>{{ p.stock }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado</title>
+</head>
+<body>
+    <h1>Resultado del procesamiento</h1>
+    <p><strong>Texto extraído:</strong></p>
+    <pre>{{ texto }}</pre>
+
+    <h2>Datos extraídos (columnas y filas)</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                {% for columna in columnas %}
+                    <th>{{ columna }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for fila in filas %}
+                <tr>
+                    {% for dato in fila %}
+                        <td>{{ dato }}</td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Gráfico procesado</h2>
+    <img src="{{ imagen }}" alt="Gráfico procesado">
+
+    <br><br>
+    <a href="/">Subir otra imagen</a>
+</body>
+</html>

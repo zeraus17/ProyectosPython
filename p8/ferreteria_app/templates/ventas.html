@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Ventas</h2>
+<a href="{{ url_for('ventas.registrar') }}" class="btn btn-primary mb-3">Registrar nueva venta</a>
+<table class="table">
+  <thead><tr><th>Fecha</th><th>Cliente</th><th>Total</th></tr></thead>
+  <tbody>
+    {% for v in ventas %}
+    <tr>
+      <td>{{ v.fecha.strftime('%d/%m/%Y %H:%M') }}</td>
+      <td>{{ v.cliente.nombre }}</td>
+      <td>${{ v.total }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

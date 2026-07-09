@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sabor Casero — Comida casera fresca</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">
+        <img src="{{ url_for('static', filename='img/logo.jpg') }}" alt="Logo Sabor Casero">
+      </div>
+      <div>
+        <div class="brand-title">Sabor Casero</div>
+        <div class="brand-sub">Comida casera fresca</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#inicio">Inicio</a>
+      <a href="#menu">Menú</a>
+      <a class="cta" href="#pedido">Hacer Pedido</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="inicio" class="hero section">
+      <h1>Comida casera fresca y con mucho sabor 🍽️</h1>
+      <p>Listas para disfrutar — hechas con amor y dedicación</p>
+      <a class="btn" href="#menu">Ver Menú</a>
+    </section>
+
+    <section id="menu" class="section">
+      <h2>Menú</h2>
+      <div class="menu-grid">
+        {% for item in menu %}
+        <div class="card">
+          {% if item.image %}
+            <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.title }}" class="menu-img">
+          {% endif %}
+          <h3>{{ item.title }}</h3>
+          {% if item.options %}<p class="muted">{{ item.options }}</p>{% endif %}
+          {% if item.price %}<p class="price">{{ item.price }}</p>{% endif %}
+          {% if item.note %}<p class="note">{{ item.note }}</p>{% endif %}
+          <button class="btn" onclick="addToOrder('{{ item.id }}', '{{ item.title }}')">Agregar</button>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="pedido" class="section">
+      <h2>Hacer Pedido</h2>
+      <form id="orderForm">
+        <div class="row">
+          <div class="col">
+            <label for="name">Nombre</label>
+            <input id="name" name="name" type="text" placeholder="Tu nombre" required />
+          </div>
+          <div class="col">
+            <label for="phone">Teléfono</label>
+            <input id="phone" name="phone" type="tel" placeholder="11 1234 5678" required />
+          </div>
+        </div>
+
+        <label>Seleccioná productos</label>
+        <div class="items-list">
+          {% for item in menu %}
+          <div class="item">
+            <input type="checkbox" id="item_{{ item.id }}" data-id="{{ item.id }}" data-title="{{ item.title }}" />
+            <div style="flex:1">
+              <div class="item-title">{{ item.title }}</div>
+              <div class="muted small">
+                {% if item.price %}{{ item.price }}{% endif %}
+                {% if item.options %} - {{ item.options }}{% endif %}
+              </div>
+            </div>
+            <input class="qty" type="number" min="1" value="1" data-for="item_{{ item.id }}" />
+          </div>
+          {% endfor %}
+        </div>
+
+        <label for="comments">Comentarios (opcional)</label>
+        <textarea id="comments" rows="3" placeholder="Ej: sin salsa blanca, entrega sábado"></textarea>
+
+        <div class="actions">
+          <button type="submit" class="cta">Enviar pedido por WhatsApp</button>
+          <div class="muted note">Se generará un link compartible que llegará en el mensaje de WhatsApp.</div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer id="contacto">
+    <div class="container footer-top">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="logo small">SC</div>
+        <div>
+          <div class="brand-title">Sabor Casero</div>
+          <div class="muted small">Comida casera fresca</div>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div>📞 11 5740-0516</div>
+        <div class="muted small">Instagram: @saborcaseroro46</div>
+      </div>
+    </div>
+    <div class="muted small">© 2025 Sabor Casero — Todos los derechos reservados.</div>
+  </footer>
+
+  <a class="wa-btn" id="waFloat" href="#" aria-label="WhatsApp Sabor Casero">
+    <img src="{{ url_for('static', filename='img/a.svg') }}" alt="WhatsApp">
+  </a>
+
+  <script>
+    const orderForm = document.getElementById('orderForm');
+
+    orderForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const comments = document.getElementById('comments').value.trim();
+
+      const items = [];
+      document.querySelectorAll('.item').forEach(it => {
+        const checkbox = it.querySelector('input[type=checkbox]');
+        const qty = it.querySelector('input[type=number]').value || 1;
+        if (checkbox.checked) {
+          items.push({ id: checkbox.dataset.id, title: checkbox.dataset.title, qty });
+        }
+      });
+
+      if (items.length === 0 && !confirm('No seleccionaste ningún producto. ¿Querés continuar?')) return;
+
+      const payload = { name, phone, comments, items };
+      const res = await fetch('/create_order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json();
+      if (data.ok) {
+        window.open(data.wa_url, '_blank');
+      } else {
+        alert('Error al generar el pedido');
+      }
+    });
+
+    document.getElementById('waFloat').addEventListener('click', e => {
+      e.preventDefault();
+      window.open('https://wa.me/5491157400516', '_blank');
+    });
+
+    // --- Agregar producto al pedido ---
+function addToOrder(id, title) {
+  const checkbox = document.querySelector(`#item_${id}`);
+  const qtyInput = document.querySelector(`input[data-for="item_${id}"]`);
+
+  if (checkbox) {
+    checkbox.checked = true;
+    if (qtyInput && (!qtyInput.value || qtyInput.value === "0")) {
+      qtyInput.value = 1;
+    }
+
+    // animación visual sin alert
+    const itemEl = checkbox.closest('.item');
+    itemEl.style.background = '#f0fff4';
+    itemEl.style.transition = 'background 0.3s ease';
+    setTimeout(() => { itemEl.style.background = ''; }, 600);
+  }
+}
+
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Cierre de Caja - {{ ventas[0]['fecha'] if ventas else '' }}</h1>
+<table border="1">
+  <tr>
+    <th>Cliente</th>
+    <th>Producto</th>
+    <th>Monto</th>
+    <th>Observaciones</th>
+  </tr>
+  {% for v in ventas %}
+  <tr>
+    <td>{{ v['cliente'] }}</td>
+    <td>{{ v['producto'] }}</td>
+    <td>${{ v['monto'] }}</td>
+    <td>{{ v['observaciones'] }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<h2>Total del Día: ${{ total }}</h2>
+{% endblock %}
